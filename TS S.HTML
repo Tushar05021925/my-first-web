@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am so, so sorry... 🥺</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Rain animation effect */
+        .rain-drop {
+            position: absolute;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.4));
+            width: 1px;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px); }
+            100% { transform: translateY(750px); }
+        }
+
+        /* Float/Sway animation for the cute creature */
+        .sad-sway {
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+        @keyframes sway {
+            0% { transform: translateY(0px) rotate(-1deg); }
+            100% { transform: translateY(-8px) rotate(1deg); }
+        }
+
+        /* Tear dripping animation */
+        .tear {
+            animation: drip 2.5s infinite ease-in;
+        }
+        @keyframes drip {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            30% { opacity: 0.9; }
+            80% { transform: translateY(35px) scale(0.8); opacity: 0; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 via-slate-800 to-indigo-950 min-h-screen flex items-center justify-center font-sans antialiased p-4">
+
+    <!-- Card Container -->
+    <div class="w-full max-w-sm h-[700px] bg-gradient-to-b from-slate-800 to-slate-900 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden border-4 border-slate-700/50 relative flex flex-col justify-between p-6">
+        
+        <!-- Interactive Rain Layer -->
+        <div id="rain-layer" class="absolute inset-0 pointer-events-none z-10"></div>
+
+        <!-- MAIN INTERACTIVE SCREEN -->
+        <div id="interactive-screen" class="flex-1 flex flex-col items-center justify-between text-center pt-8 pb-4 z-20 transition-all duration-1000">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-300 tracking-wide">I am so deeply sorry... 🥺</h1>
+                <p id="hint-text" class="text-sm text-rose-300 mt-2 animate-pulse font-medium">I am completely broken, cold, and lonely without you.</p>
+            </div>
+
+            <!-- The Cute, Sorrowful Creature (Custom CSS Art) -->
+            <div id="creature-container" class="sad-sway relative w-48 h-48 flex items-center justify-center my-auto transition-all duration-500">
+                
+                <!-- Drooping Ears -->
+                <div id="ear-l" class="absolute top-10 -left-6 w-12 h-24 bg-slate-500 rounded-full rotate-[-30deg] origin-top shadow-inner border-b-4 border-slate-600 transition-all duration-500"></div>
+                <div id="ear-r" class="absolute top-10 -right-6 w-12 h-24 bg-slate-500 rounded-full rotate-[30deg] origin-top shadow-inner border-b-4 border-slate-600 transition-all duration-500"></div>
+                
+                <!-- Main Body/Head -->
+                <div id="creature-head" class="w-40 h-40 bg-gradient-to-b from-slate-400 to-slate-500 rounded-full relative flex items-center justify-center shadow-2xl border border-slate-300/20 transition-all duration-500">
+                    
+                    <!-- Massive, Sorrowful Eyes -->
+                    <div class="flex space-x-6 z-10">
+                        <!-- Left Eye -->
+                        <div class="w-12 h-14 bg-slate-900 rounded-full relative overflow-hidden flex items-end p-1 border border-black">
+                            <div class="absolute top-1 left-2 w-5 h-5 bg-white rounded-full"></div> 
+                            <div class="absolute top-5 left-6 w-2 h-2 bg-white rounded-full opacity-70"></div>
+                            <div id="pool-l" class="w-full h-4 bg-indigo-400/40 rounded-full filter blur-sm"></div> 
+                            <!-- Falling Tear -->
+                            <div id="tear-l" class="tear absolute bottom-[-10px] left-4 text-xs">💧</div>
+                        </div>
+                        <!-- Right Eye -->
+                        <div class="w-12 h-14 bg-slate-900 rounded-full relative overflow-hidden flex items-end p-1 border border-black">
+                            <div class="absolute top-1 left-2 w-5 h-5 bg-white rounded-full"></div> 
+                            <div class="absolute top-5 left-6 w-2 h-2 bg-white rounded-full opacity-70"></div>
+                            <div id="pool-r" class="w-full h-4 bg-indigo-400/40 rounded-full filter blur-sm"></div> 
+                            <!-- Falling Tear 2 -->
+                            <div id="tear-r" class="tear absolute bottom-[-5px] right-4 text-xs" style="animation-delay: 1.2s;">💧</div>
+                        </div>
+                    </div>
+
+                    <!-- Sad Mouth & Nose -->
+                    <div class="absolute bottom-10 flex flex-col items-center">
+                        <div class="w-3 h-2 bg-pink-300 rounded-full"></div>
+                        <div id="mouth-expression" class="text-xs text-slate-800 font-bold -mt-1">☹</div>
+                    </div>
+                </div>
+
+                <!-- Fragile Purple Flower -->
+                <div id="flower" class="absolute bottom-2 left-12 text-3xl animate-bounce" style="animation-duration: 3s;">🪻</div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="w-full px-4">
+                <button id="action-btn" onclick="shelterCreature()" class="w-full bg-indigo-600/80 hover:bg-indigo-600 text-slate-200 font-medium py-3 rounded-2xl shadow-lg border border-indigo-400/30 backdrop-blur-sm transition-all transform active:scale-95 flex items-center justify-center space-x-2">
+                    <span>☂️ Shelter me from the rain</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECRET LETTER SCREEN -->
+        <div id="letter-screen" class="hidden absolute inset-0 bg-slate-900/95 p-6 flex flex-col justify-between text-center z-30 opacity-0 transition-all duration-1000">
+            <div class="flex flex-col items-center pt-4">
+                <div class="text-4xl animate-pulse">❤️🩹</div>
+                <h2 class="text-xl font-bold text-slate-200 mt-2">I am so sorry, please forgive me...</h2>
+            </div>
+            
+            <!-- Sincere Text Frame with Deep Apologies -->
+            <div class="bg-slate-800/60 border border-slate-700 w-full p-5 rounded-2xl shadow-inner max-h-[380px] overflow-y-auto text-left space-y-4 text-slate-300 text-sm leading-relaxed backdrop-blur-md">
+                <p class="font-bold text-indigo-400 text-base">Dear My chhota don,</p>
+                <p>I am so incredibly sorry for hurting you. Knowing that I am the reason behind your sadness completely breaks my heart into a million pieces. I hate creating a distance between us, and I want nothing more than to fix this right now.</p>
+                <p>Please accept my deepest, most sincere apology. You mean far too much to me, and I hate myself for letting my mistakes bring a shadow over your beautiful smile. You are my safe space, my favorite person, and the absolute highlight of my days.</p>
+                <p>I promise to listen better, understand deeper, and treat your heart with the precious care it deserves. I never, ever want to make you feel this way again.</p>
+                <p>Can we please clear up this storm and bring back our happy smiles? 🥺👉👈</p>
+                <p class="pt-2 text-right font-semibold text-indigo-400">With all my love, regret, and a million sorrys,<br>Your Bada Don ❤️</p>
+            </div>
+
+            <!-- Playful Force-Forgive System -->
+            <div>
+                <p class="text-xs text-slate-400 mb-2">Do you forgive me? (You have to! 😉)</p>
+                <div class="flex space-x-4 w-full relative h-14">
+                    <button onclick="acceptApology()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg transition-all transform active:scale-95 z-20">
+                        Yes, I do! ✨
+                    </button>
+                    <button id="runaway-no" onmouseover="dodgeButton(this)" onclick="dodgeButton(this)" class="flex-1 bg-slate-700 text-slate-400 font-bold py-3 rounded-xl transition-all duration-100 absolute right-0 w-[47%] z-20">
+                        No 😤
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Generate Dynamic Background Rain Drops
+        const rainLayer = document.getElementById('rain-layer');
+        const dropCount = 40;
+
+        for (let i = 0; i < dropCount; i++) {
+            const drop = document.createElement('div');
+            drop.classList.add('rain-drop');
+            drop.style.left = Math.random() * 100 + '%';
+            drop.style.top = Math.random() * -50 + 'px';
+            drop.style.height = (Math.random() * 20 + 15) + 'px';
+            drop.style.animationDuration = (Math.random() * 0.5 + 0.8) + 's';
+            drop.style.animationDelay = Math.random() * 2 + 's';
+            rainLayer.appendChild(drop);
+        }
+
+        // Action: Holding Umbrella over the creature (Triggers Happiness/Smile)
+        function shelterCreature() {
+            // Stop the rain
+            rainLayer.style.opacity = '0';
+            rainLayer.style.transition = 'opacity 1.5s ease';
+            
+            // Transform creature from Sad to Happy/Smiling!
+            document.getElementById('mouth-expression').innerText = "☺";
+            document.getElementById('mouth-expression').classList.remove('text-slate-800');
+            document.getElementById('mouth-expression').classList.add('text-pink-600', 'text-lg');
+            
+            // Perk the ears up happily
+            document.getElementById('ear-l').style.transform = 'rotate(-10deg) translateY(-5px)';
+            document.getElementById('ear-r').style.transform = 'rotate(10deg) translateY(-5px)';
+            
+            // Remove tears completely
+            document.getElementById('tear-l').remove();
+            document.getElementById('tear-r').remove();
+            document.getElementById('pool-l').classList.add('hidden');
+            document.getElementById('pool-r').classList.add('hidden');
+            
+            // Transform body color to a brighter, warmer happy tone
+            document.getElementById('creature-head').classList.remove('from-slate-400', 'to-slate-500');
+            document.getElementById('creature-head').classList.add('from-sky-300', 'to-sky-400');
+            
+            // Trade flower for a heart
+            document.getElementById('flower').innerText = "💖";
+
+            document.getElementById('hint-text').innerText = "Look! You made me smile... 🌤️";
+            document.getElementById('action-btn').innerHTML = "💌 Read My Apology Note";
+            
+            document.getElementById('action-btn').setAttribute('onclick', 'showLetter()');
+        }
+
+        // Action: Reveal the Apology Note
+        function showLetter() {
+            const letter = document.getElementById('letter-screen');
+            letter.classList.remove('hidden');
+            setTimeout(() => {
+                letter.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        // Playful Runaway Button Logic ("Force Forgive")
+        function dodgeButton(button) {
+            const randomX = Math.floor(Math.random() * 120) - 60; 
+            const randomY = Math.floor(Math.random() * 350) - 400; 
+            
+            button.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Action: Acceptance Ending
+        function acceptApology() {
+            document.getElementById('letter-screen').innerHTML = `
+                <div class="flex-1 flex flex-col items-center justify-center space-y-6">
+                    <div class="text-7xl animate-bounce">🐻❤️🐰</div>
+                    <h2 class="text-2xl font-bold text-emerald-400">THANK YOU SO MUCH! 🎉</h2>
+                    <p class="text-slate-300 px-4 text-sm">The storm inside me has completely cleared away. I promise to protect your heart, be better, and keep making you happy every single day, my chhota don!</p>
+                    <div class="text-xs text-slate-500 pt-8">Forgiven & Connected Forever ✨</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
